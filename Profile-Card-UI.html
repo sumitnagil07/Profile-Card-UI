@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Card</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #020617, #0f172a, #0ea5e9);
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: #38bdf8;
+        border-radius: 50%;
+        top: -100px;
+        left: -100px;
+        filter: blur(120px);
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: #8b5cf6;
+        border-radius: 50%;
+        bottom: -100px;
+        right: -100px;
+        filter: blur(120px);
+      }
+
+      .card {
+        position: relative;
+        width: 340px;
+        padding: 35px;
+        text-align: center;
+
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 25px;
+
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+        animation: fadeIn 0.8s ease;
+        transition: 0.4s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .profile {
+        width: 130px;
+        height: 130px;
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+
+        border: 4px solid rgba(255, 255, 255, 0.25);
+
+        font-size: 60px;
+        font-weight: 700;
+        color: white;
+
+        box-shadow:
+          0 0 25px rgba(34, 197, 94, 0.6),
+          0 0 50px rgba(34, 197, 94, 0.3);
+      }
+
+      .profile span {
+        display: block;
+        line-height: 1;
+      }
+
+      h2 {
+        margin-top: 18px;
+        color: white;
+      }
+
+      .role {
+        color: #cbd5e1;
+        margin-top: 5px;
+        font-size: 15px;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      .box {
+        flex: 1;
+      }
+
+      .number {
+        font-size: 22px;
+        font-weight: bold;
+        color: white;
+      }
+
+      .label {
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .follow {
+        background: #38bdf8;
+        color: white;
+      }
+
+      .follow:hover {
+        box-shadow: 0 0 25px #38bdf8;
+        transform: translateY(-2px);
+      }
+
+      .message {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+      }
+
+      .message:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .social {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .social a {
+        text-decoration: none;
+        color: white;
+        font-size: 22px;
+        transition: 0.3s;
+      }
+
+      .social a:hover {
+        transform: scale(1.2);
+      }
+    </style>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="card">
+      <div class="profile">
+        <span>S</span>
+      </div>
+
+      <h2>Sumit</h2>
+
+      <div class="role">Full Stack Developer</div>
+
+      <div class="stats">
+        <div class="box">
+          <div class="number">120K</div>
+          <div class="label">Followers</div>
+        </div>
+
+        <div class="box">
+          <div class="number">5.2K</div>
+          <div class="label">Following</div>
+        </div>
+
+        <div class="box">
+          <div class="number">50+</div>
+          <div class="label">Projects</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="follow" id="followBtn">Follow</button>
+
+        <button class="message">Message</button>
+      </div>
+
+      <div class="social">
+        <a href="#">
+          <i class="fab fa-github"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-linkedin"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+    <script>
+      const followBtn = document.getElementById("followBtn");
+
+      let followed = false;
+
+      followBtn.addEventListener("click", () => {
+        followed = !followed;
+
+        if (followed) {
+          followBtn.innerHTML = "✓ Followed";
+
+          followBtn.style.background = "#22c55e";
+
+          followBtn.style.boxShadow = "0 0 25px rgba(34,197,94,.8)";
+        } else {
+          followBtn.innerHTML = "Follow";
+
+          followBtn.style.background = "#38bdf8";
+
+          followBtn.style.boxShadow = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
